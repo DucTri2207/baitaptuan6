@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriPha_w345_s2", "TriPha_w345_s2.csproj", "{B9D90D19-8A7B-4D25-A975-3A06FE06EEBB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B9D90D19-8A7B-4D25-A975-3A06FE06EEBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9D90D19-8A7B-4D25-A975-3A06FE06EEBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9D90D19-8A7B-4D25-A975-3A06FE06EEBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9D90D19-8A7B-4D25-A975-3A06FE06EEBB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F1146B87-54E8-49D7-A7F8-4710BD0B0C1B}
+	EndGlobalSection
+EndGlobal

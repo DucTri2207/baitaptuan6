@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - BrewHouse MVC</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="container mt-3 mb-3">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center text-md-start">
+                <h1 class="text-success">BrewHouse</h1>
+                <p class="text-muted">Ca phe dac san</p>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <img src="~/images/banner-brewhouse.png"
+                     asp-append-version="true"
+                     alt="Banner BrewHouse"
+                     class="img-fluid rounded"
+                     style="height: 150px; width: 100%; object-fit: cover;">
+            </div>
+
+            <div class="col-md-3 text-center text-md-end mt-2 mt-md-0">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <span class="me-2 text-success fw-semibold">
+                        Xin chao, @User.Identity.Name
+                    </span>
+
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                          method="post"
+                          class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            Dang xuat
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="btn btn-outline-success btn-sm me-2">
+                        Dang ky
+                    </a>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="btn btn-success btn-sm">
+                        Dang nhap
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BrewHouse MVC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Trang chu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Product" asp-action="Index">San pham</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Category" asp-action="Index">Danh muc</a>
+                    </li>
+                    @if (User.IsInRole(SD.Role_Admin))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Product" asp-action="Index">Admin Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Category" asp-action="Index">Admin Categories</a>
+                        </li>
+                    }
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Tim san pham..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Tim</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="row">
+            <div class="col-md-9">
+                @RenderBody()
+            </div>
+
+            <div class="col-md-3">
+                <div class="sidebar-banner">
+                    <img src="~/images/sidebar-banner.png"
+                         asp-append-version="true"
+                         alt="Banner khuyen mai"
+                         class="img-fluid rounded w-100 sidebar-img">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-6">
+                    <p class="mb-0">&copy; 2026 BrewHouse MVC</p>
+                </div>
+                <div class="col-6">
+                    <p class="mb-0">Phan Tran Duc Tri - 2380602319</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

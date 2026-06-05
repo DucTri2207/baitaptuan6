@@ -1,0 +1,88 @@
+@model TriPha_w345_s2.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+<form asp-action="Update" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="form-group mb-3">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Price"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId">Category</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="imageUrl">Product Image</label>
+                <input type="file" id="imageUrl" name="imageUrl" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="imageUrls">Additional Images</label>
+                <input type="file" id="imageUrls" name="imageUrls" class="form-control" accept="image/*" multiple />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+
+        <div class="col-md-4">
+            <p class="fw-bold">Current / Preview Image</p>
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/no-image.png" : Model.ImageUrl)"
+                 alt="Product Image"
+                 class="img-fluid rounded border"
+                 id="previewImage" />
+        </div>
+    </div>
+</form>
+
+@if (Model.Images != null && Model.Images.Count > 0)
+{
+    <h4 class="mt-4">Additional Images</h4>
+    <div class="d-flex gap-2 flex-wrap mb-3">
+        @foreach (var image in Model.Images)
+        {
+            <img src="@image.Url" alt="Product Image" class="rounded border" style="width:160px; height:110px; object-fit:cover;" />
+        }
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('imageUrl').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('previewImage').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+}

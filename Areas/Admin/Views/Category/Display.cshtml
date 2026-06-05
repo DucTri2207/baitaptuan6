@@ -1,0 +1,25 @@
+@model TriPha_w345_s2.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<h2>Category Details</h2>
+
+<div class="card p-3 mb-3">
+    <h4>Id: @Model.Id</h4>
+    <h4>Name: @Model.Name</h4>
+</div>
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h4>Products in this category</h4>
+    <ul>
+        @foreach (var product in Model.Products)
+        {
+            <li>@product.Name</li>
+        }
+    </ul>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

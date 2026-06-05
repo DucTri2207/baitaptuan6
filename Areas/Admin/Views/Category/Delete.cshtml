@@ -1,0 +1,34 @@
+@model TriPha_w345_s2.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+    var productCount = Model.Products?.Count ?? 0;
+}
+
+<h2>Delete Category</h2>
+
+<div class="alert alert-warning">
+    Deleting this category will also delete @productCount product(s) in this category.
+</div>
+
+<div class="card p-3 mb-3">
+    <h4>Id: @Model.Id</h4>
+    <h4>Name: @Model.Name</h4>
+</div>
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h5>Products that will be deleted</h5>
+    <ul>
+        @foreach (var product in Model.Products)
+        {
+            <li>@product.Name</li>
+        }
+    </ul>
+}
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Delete Category And Products" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

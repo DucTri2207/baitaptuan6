@@ -1,0 +1,106 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* ============================================================ */
+/* FILE CSS TÙY CHỈNH — Bổ sung những gì Bootstrap không có    */
+/* ============================================================ */
+
+/* ============================================================ */
+/* BODY: Màu nền cho toàn bộ trang                              */
+/* ============================================================ */
+body {
+    background-color: #f4f6f9;
+}
+
+/* ============================================================ */
+/* PRODUCT-CARD: Thẻ sản phẩm (bọc ngoài mỗi card)            */
+/* ============================================================ */
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s;  /* mượt khi phóng to */
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+/* ============================================================ */
+/* PRODUCT-IMG: Ảnh bên trong card sản phẩm                     */
+/* ============================================================ */
+.product-img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* ============================================================ */
+/* SLIDE-IMG: Ảnh trong Carousel (slide lớn)                    */
+/* ============================================================ */
+.slide-img {
+    height: 300px;
+    object-fit: cover;
+}
+
+/* ============================================================ */
+/* SIDEBAR-BANNER: Khung chứa ảnh quảng cáo bên phải           */
+/* ============================================================ */
+.sidebar-banner {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.sidebar-img {
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+/* ============================================================ */
+/* DETAIL-IMG: Ảnh lớn trong trang chi tiết sản phẩm            */
+/* ============================================================ */
+.detail-img {
+    height: 400px;
+    object-fit: cover;
+}
+/* ============================================================ */
+/* HOME CAROUSEL: Slider ảnh đầu trang chủ                     */
+/* ============================================================ */
+.home-carousel {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.home-carousel .slide-img {
+    height: 320px;
+    width: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .home-carousel .slide-img {
+        height: 220px;
+    }
+}
